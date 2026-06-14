@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temp Mail - Disposable Temporary Email</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f172a',
+                        darkCard: '#1e293b',
+                        accentBlue: '#3b82f6',
+                        accentHover: '#2563eb',
+                        borderColor: '#334155'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="border-b border-borderColor bg-darkCard/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-accentBlue text-white p-2.5 rounded-xl shadow-lg shadow-accentBlue/20">
+                    <i class="fa-solid fa-envelope-open-text text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-wider text-white">TEMP<span class="text-accentBlue">MAIL</span></h1>
+                    <p class="text-xs text-slate-400">Secure Disposable Email</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="https://github.com/fatal-error-human/temp-mail-mockup" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                    <i class="fa-brands fa-github text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-8 flex flex-col lg:flex-row gap-8">
+        
+        <!-- Left Side: Address Generator -->
+        <div class="w-full lg:w-5/12 flex flex-col space-y-6">
+            <div class="bg-darkCard border border-borderColor rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-accentBlue/10 rounded-full blur-3xl"></div>
+                <h2 class="text-lg font-bold mb-4 text-white flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-accentBlue"></i> Your Temporary Email Address
+                </h2>
+                <p class="text-sm text-slate-400 mb-6">Forget about spam, advertising mailings, and hacking. Keep your real mailbox clean and secure.</p>
+                
+                <!-- Email Display Box -->
+                <div class="bg-darkBg border border-borderColor rounded-xl p-4 flex items-center justify-between mb-6 group hover:border-accentBlue/50 transition-colors">
+                    <span id="temp-email-address" class="font-mono text-base md:text-lg text-slate-200 truncate select-all">generating...</span>
+                    <button id="copy-btn" class="bg-accentBlue hover:bg-accentHover text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all shadow-md shadow-accentBlue/10 hover:shadow-accentBlue/30">
+                        <i id="copy-icon" class="fa-regular fa-copy"></i> <span id="copy-text">Copy</span>
+                    </button>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="refresh-btn" class="border border-borderColor hover:bg-slate-800 text-slate-200 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <i id="refresh-icon" class="fa-solid fa-arrows-rotate"></i> Refresh
+                    </button>
+                    <button id="change-btn" class="border border-borderColor hover:bg-slate-800 text-slate-200 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-solid fa-circle-nodes"></i> Change Email
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-darkCard border border-borderColor rounded-2xl p-6 shadow-xl">
+                <h3 class="font-bold text-white mb-3">Why use TempMail?</h3>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                        <span>No registration required. Completely free, anonymous, and disposable.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                        <span>Keep your primary inbox safe from tracker pixels, spam, and security breaches.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                        <span>Perfect for testing platforms, downloading free assets, or accessing forums.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Side: Inbox and Viewer -->
+        <div class="w-full lg:w-7/12 flex flex-col bg-darkCard border border-borderColor rounded-2xl overflow-hidden shadow-xl min-h-[450px]">
+            <!-- Inbox Header -->
+            <div class="border-b border-borderColor p-5 flex items-center justify-between bg-darkCard">
+                <h2 class="text-lg font-black text-white flex items-center gap-3">
+                    <i class="fa-solid fa-inbox text-accentBlue"></i> Inbox 
+                    <span id="inbox-count" class="bg-slate-800 text-xs text-slate-300 font-semibold px-2 py-1 rounded-full border border-borderColor">3</span>
+                </h2>
+                <span id="status-badge" class="flex items-center gap-2 text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-ping"></span> Active & Waiting
+                </span>
+            </div>
+
+            <!-- Inbox Split Pane Layout -->
+            <div class="flex-grow flex flex-col md:flex-row h-full min-h-[400px]">
+                <!-- Email List Panel -->
+                <div id="email-list" class="w-full md:w-1/2 border-r border-borderColor overflow-y-auto max-h-[450px] divide-y divide-borderColor">
+                    <!-- Messages will be rendered here dynamically -->
+                </div>
+
+                <!-- Email Content Viewer Panel -->
+                <div id="email-viewer" class="w-full md:w-1/2 p-6 flex flex-col justify-center items-center text-center text-slate-500">
+                    <i class="fa-solid fa-envelope text-4xl mb-3 text-slate-600"></i>
+                    <p class="text-sm font-semibold text-slate-400">Select an email to read its content</p>
+                    <p class="text-xs text-slate-500 max-w-xs mt-1">Incoming messages will appear automatically. Feel free to copy your email and test or refresh!</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-borderColor py-6 bg-darkCard/30 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
+            <p>&copy; 2026 TempMail. All rights mockups reserved. Developed with ❤️ for Ashton.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Mock JavaScript -->
+    <script>
+        // Array of random words to construct email addresses
+        const domains = ["temp-mail.io", "dropmail.me", "dispostable.com", "maildrop.cc"];
+        const prefixes = ["ashton", "cyber_ninja", "shadow_walker", "user_x", "alpha_prime", "hacker_dev"];
+        
+        let currentEmail = "";
+        let emails = [
+            {
+                id: 1,
+                sender: "Security <security@github.com>",
+                subject: "Verify your GitHub integration",
+                time: "2 mins ago",
+                body: "<h2>Welcome to GitHub!</h2><p>Please use the following verification code to complete your integration setup:</p><div style='background-color:#1e293b; color:#3b82f6; font-size:24px; font-family:monospace; padding:15px; margin:20px 0; border-radius:8px; font-weight:bold; letter-spacing:4px;'>849-203</div><p>If you did not request this, you can safely ignore this email.</p>"
+            },
+            {
+                id: 2,
+                sender: "Newsletter <updates@news.tech>",
+                subject: "Weekly Tech Round-up 🚀",
+                time: "15 mins ago",
+                body: "<h2>This Week in Tech</h2><p>Here are your top headlines for the week:</p><ul><li>• AI capability reaches unprecedented agentic deployment.</li><li>• Web development in 2026 gets smoother than ever.</li><li>• Sustainable cyber-mesh systems deployment strategies.</li></ul><p>Thanks for reading!</p>"
+            },
+            {
+                id: 3,
+                sender: "System Alert <no-reply@local.domain>",
+                subject: "Deployment Status: Successful",
+                time: "1 hour ago",
+                body: "<p>Your mockup deployment has succeeded!</p><p>Repository: <b>fatal-error-human/temp-mail-mockup</b></p><p>Deployed to GitHub Pages. Live URL is ready for sharing.</p>"
+            }
+        ];
+
+        function generateRandomEmail() {
+            const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+            const randomNum = Math.floor(Math.random() * 9000) + 1000;
+            const domain = domains[Math.floor(Math.random() * domains.length)];
+            currentEmail = `${prefix}_${randomNum}@${domain}`;
+            document.getElementById("temp-email-address").textContent = currentEmail;
+        }
+
+        // Copy logic
+        document.getElementById("copy-btn").addEventListener("click", () => {
+            navigator.clipboard.writeText(currentEmail).then(() => {
+                const btnText = document.getElementById("copy-text");
+                const btnIcon = document.getElementById("copy-icon");
+                btnText.textContent = "Copied!";
+                btnIcon.className = "fa-solid fa-check text-green-400";
+                setTimeout(() => {
+                    btnText.textContent = "Copy";
+                    btnIcon.className = "fa-regular fa-copy";
+                }, 2000);
+            });
+        });
+
+        // Change email
+        document.getElementById("change-btn").addEventListener("click", () => {
+            generateRandomEmail();
+            // Clear current inbox display details
+            document.getElementById("email-viewer").innerHTML = `
+                <i class="fa-solid fa-envelope text-4xl mb-3 text-slate-600"></i>
+                <p class="text-sm font-semibold text-slate-400">Select an email to read its content</p>
+                <p class="text-xs text-slate-500 max-w-xs mt-1">Inbox cleared due to email change. Waiting for new incoming mail...</p>
+            `;
+            emails = [];
+            renderInbox();
+        });
+
+        // Refresh animation
+        document.getElementById("refresh-btn").addEventListener("click", () => {
+            const refreshIcon = document.getElementById("refresh-icon");
+            refreshIcon.classList.add("animate-spin");
+            
+            // Add a new mock message after a delay
+            setTimeout(() => {
+                refreshIcon.classList.remove("animate-spin");
+                if (emails.length < 5) {
+                    const newId = emails.length + 1;
+                    emails.unshift({
+                        id: newId,
+                        sender: "Admin <ashton-admin@system.io>",
+                        subject: `New Notification #${newId} - Verified!`,
+                        time: "Just now",
+                        body: `<p>Incoming signal verified. This is a functional frontend simulation designed especially for Ashton.</p><p>Status: Active<br>Timestamp: ${new Date().toLocaleTimeString()}</p>`
+                    });
+                    renderInbox();
+                }
+            }, 1000);
+        });
+
+        function selectEmail(id) {
+            const email = emails.find(e => e.id === id);
+            if (!email) return;
+
+            // Highlight chosen list item
+            document.querySelectorAll(".email-item").forEach(item => {
+                item.classList.remove("bg-slate-800", "border-l-4", "border-accentBlue");
+            });
+            document.getElementById(`email-item-${id}`).classList.add("bg-slate-800/80", "border-l-4", "border-accentBlue");
+
+            // Display content
+            const viewer = document.getElementById("email-viewer");
+            viewer.className = "w-full md:w-1/2 p-6 flex flex-col justify-start text-left overflow-y-auto max-h-[450px] bg-darkCard/80";
+            viewer.innerHTML = `
+                <div class="border-b border-borderColor pb-4 mb-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-slate-400">${email.time}</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">${email.subject}</h3>
+                    <div class="text-sm text-accentBlue font-medium">${email.sender}</div>
+                </div>
+                <div class="text-sm text-slate-300 leading-relaxed space-y-4">
+                    ${email.body}
+                </div>
+            `;
+        }
+
+        function renderInbox() {
+            const listContainer = document.getElementById("email-list");
+            document.getElementById("inbox-count").textContent = emails.length;
+
+            if (emails.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="p-8 text-center text-slate-500">
+                        <i class="fa-solid fa-hourglass-empty text-3xl mb-2"></i>
+                        <p class="text-sm">Inbox is empty</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = emails.map(email => `
+                <div id="email-item-${email.id}" onclick="selectEmail(${email.id})" class="email-item p-4 cursor-pointer hover:bg-slate-800/50 transition-all flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-white truncate text-sm w-9/12">${email.sender.split("<")[0].trim()}</span>
+                        <span class="text-xs text-slate-500 shrink-0">${email.time}</span>
+                    </div>
+                    <span class="text-xs text-accentBlue truncate">${email.subject}</span>
+                    <p class="text-xs text-slate-400 truncate mt-1">Click to view fully detailed HTML email layout.</p>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        generateRandomEmail();
+        renderInbox();
+    </script>
+</body>
+</html>
